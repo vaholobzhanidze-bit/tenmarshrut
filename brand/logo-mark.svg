@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><title>ТеньМаршрут</title>
+<path d="M80 172 L125 217 Q129 221 135 221 H202 A19 19 0 0 0 202 183 H146 L104 141 L88 138 Z" fill="#17286B"/>
+<circle cx="202" cy="202" r="8.5" fill="#FFC23C"/>
+<path d="M80 172 C59 136 24 116 24 76 A56 56 0 0 1 136 76 C136 116 101 136 80 172Z" fill="#D9512C"/>
+<circle cx="80" cy="76" r="23" fill="#FFC23C"/>
+</svg>
