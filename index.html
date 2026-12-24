@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТеньМаршрут: иди по теневой стороне</title>
+<meta name="description" content="Подсказывает, когда выйти и по какой стороне улицы идти, чтобы меньше быть на солнце. Прототип для центра Сочи.">
+<link rel="icon" href="brand/logo-mark.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header class="hero" id="top">
+ <svg class="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <div class="top"><a class="brand" href="#top"><span><img src="brand/logo-mark.svg" alt=""></span>ТеньМаршрут</a>
+  <nav><a href="#plan">Построить маршрут</a><a href="#how">Как это работает</a><a href="#biz">Для карт и курортов</a></nav></div>
+ <div class="pitch"><h1>Иди по теневой стороне</h1>
+  <p>Скажем, в котором часу выйти и по какой стороне улицы идти, чтобы меньше быть на солнце.</p>
+  <a class="btn" href="#plan">Построить маршрут</a></div>
+ <div class="dial"><label for="heroT"><span>Подвигай солнце</span><output id="heroO">17:00</output></label><input id="heroT" type="range" min="8" max="19" step="0.05" value="17"></div>
+</header>
+<main>
+<section class="plan" id="plan"><div class="wrap">
+ <h2>Куда идём в Сочи?</h2>
+ <p class="lead">Выбери начало и конец прогулки или поставь точки прямо на карте. Тени считаются по высоте домов и положению солнца на выбранный день и час.</p>
+ <div class="grid"><form class="panel" id="form" onsubmit="return false">
+  <div class="field"><label for="from">Откуда</label><div class="ends"><select id="from"></select><button type="button" class="ico" id="pickA" title="Поставить начало на карте" aria-label="Поставить начало на карте">А</button></div></div>
+  <div class="field"><label for="to">Куда</label><div class="ends"><select id="to"></select><button type="button" class="ico" id="pickB" title="Поставить конец на карте" aria-label="Поставить конец на карте">Б</button></div></div>
+  <div class="field"><button type="button" class="ico" id="swap" style="padding:9px 14px">Поменять местами</button></div>
+  <div class="field"><label for="date">День</label><input type="date" id="date"></div>
+  <fieldset style="border:0;padding:0"><legend class="lab">Кто идёт</legend><div class="modes">
+   <label><input type="radio" name="mode" value="walk" checked><b>Просто гуляю</b><small>Тень важна, но без больших крюков</small></label>
+   <label><input type="radio" name="mode" value="kids"><b>С ребёнком или коляской</b><small>Обходим лестницы, отдых каждые 8 минут</small></label>
+   <label><input type="radio" name="mode" value="skin"><b>Берегу кожу от солнца</b><small>Тень важнее длины пути</small></label></div></fieldset>
+  <p class="note"><button type="button" class="btn dark" id="share">Скопировать ссылку на маршрут</button></p><p class="note" id="shareMsg" role="status"></p>
+ </form>
+ <div><div class="mapbox"><canvas id="map" tabindex="0" aria-label="Карта центра Сочи с тенями и маршрутом. Результат описан текстом ниже."></canvas>
+   <div class="hint" id="hint" hidden></div>
+   <div class="zoom"><button type="button" id="zi" aria-label="Приблизить">+</button><button type="button" id="zo" aria-label="Отдалить">−</button><button type="button" id="zf" aria-label="Показать весь маршрут">⤢</button></div>
+   <div class="time"><button type="button" class="play" id="play" aria-label="Показать движение теней за день">▶</button><div><label class="sr" for="hour">Время выхода</label><input type="range" id="hour" min="7" max="20" step="0.5" value="13"></div><output id="hourO">13:00</output></div></div>
+  <div class="legend"><span><i style="background:#17286B"></i>маршрут в тени</span><span><i style="background:#FFC23C;box-shadow:0 0 0 1.5px #17286B"></i>маршрут на солнце</span><span><i style="background:repeating-linear-gradient(90deg,#B23C1B 0 6px,transparent 6px 10px)"></i>самый короткий путь</span></div></div></div>
+ <div class="out" aria-live="polite"><div class="advice" id="advice"></div>
+  <div class="panel"><h3>На солнце, минут</h3><p class="note" style="margin-top:6px">Нажми на час, чтобы перенести выход</p><div class="bars" id="bars"></div><p class="note" id="feel"></p></div>
+  <div class="panel"><h3>Как идти</h3><ol class="list" id="steps"></ol></div>
+  <div class="panel"><h3>Где отдохнуть</h3><ul class="list" id="stops"></ul></div></div>
+ <p class="note">ТеньМаршрут не медицинский сервис: в тени остаётся рассеянный ультрафиолет. При фотодерматозе следуй советам врача.</p>
+</div></section>
+<section class="sec pale" id="how"><div class="wrap"><h2>Сначала время, потом улица</h2><div class="how">
+ <div><svg viewBox="0 0 360 220"><rect width="360" height="220" fill="#D9512C"/><circle cx="270" cy="64" r="34" fill="#FFC23C"/><path d="M70 170V90h60v80z" fill="#F8DCCB"/><path d="M130 170H70l-60 40h60z" fill="#17286B"/></svg><h3>Находим солнце</h3><p>По дате, часу и координатам считаем высоту и направление солнца.</p></div>
+ <div><svg viewBox="0 0 360 220"><rect width="360" height="220" fill="#F8DCCB"/><path d="M0 60H360V120H0z" fill="#fff"/><path d="M40 0h70v60H40zM150 0h90v60h-90zM280 0h60v60h-60z" fill="#D9512C"/><path d="M40 60h70l30 34H70zM150 60h90l50 48H200zM280 60h60l20 22H300z" fill="#17286B"/></svg><h3>Проверяем обе стороны</h3><p>Каждые 8 метров смотрим, закрывает ли солнце соседний дом, и выбираем тенистый тротуар.</p></div>
+ <div><svg viewBox="0 0 360 220"><rect width="360" height="220" fill="#FFC23C"/><g fill="#D9512C"><path d="M30 190v-60h26v60zM66 190V80h26v110zM102 190V50h26v140zM138 190V40h26v150zM174 190V56h26v134zM210 190V88h26v102z"/></g><path d="M246 190v-58h26v58zM282 190v-28h26v28z" fill="#17286B"/></svg><h3>Советуем час</h3><p>Сравниваем выходы с 7 до 20 часов: перенос прогулки часто полезнее, чем обход.</p></div></div></div></section>
+<section class="sec blue" id="biz"><div class="wrap biz"><div><h2>Модуль для карт, отелей и курортов</h2>
+ <p>«Зелёный» маршрут Яндекс Карт ищет улицы с деревьями и работает в Ташкенте. ТеньМаршрут дополняет его: считает тени домов на конкретный час, выбирает сторону улицы и советует, когда выйти.</p>
+ <p>Вместе две модели закрывают и кроны, и стены.</p></div>
+ <table><thead><tr><th>Кому</th><th>Как платят</th></tr></thead><tbody><tr><td>Картографические сервисы</td><td>Лицензия на расчёт теней по API</td></tr><tr><td>Отели и курорты</td><td>Подписка: маршруты от своего входа по QR-коду</td></tr><tr><td>Кафе на теневых улицах</td><td>Отмеченная остановка на маршруте</td></tr><tr><td>Туристы и семьи</td><td>Бесплатно</td></tr></tbody></table></div></section>
+</main>
+<footer><div class="wrap"><p><b>ТеньМаршрут</b>, учебный прототип. Автор: Лобжанидзе Вахтанг Теймуразович, 2026. Карта: © участники <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL. Погода: <a href="https://open-meteo.com/">Open-Meteo</a>, средние за июль и август 2022–2026, не прогноз.</p></div></footer>
+<script src="js/data.js"></script><script src="js/engine.js"></script><script src="js/app.js"></script></body></html>
